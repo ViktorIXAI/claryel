@@ -46,17 +46,20 @@ Identical on all three hosts unless stated otherwise:
 
 **7. OCuLink enumeration is not GPU usability.** On P2006 the card enumerated perfectly (`LnkSta: 16GT/s x4`, sane BARs) while the NVIDIA driver refused to initialize it (`RmInitAdapter failed! (0x62:0x40:2674)`). PCI remove/rescan did not help; a PCIe **function-level reset** did. Persisted as `gpu-flr.service` ordered before the service.
 
+**8. At long context the boxes differ more in prefill than in decode.** Same-day depth ladder against the production services (records in [`evidence/2026-11-27/depth/`](../evidence/2026-11-27/depth/README.md), all six rows verified needle recalls): P2003 prefills at **573–587 tok/s** (971 tok/s on a cache-warm prefix) and P2006 at **312–326 tok/s** (493 cache-warm) — a factor of ~1.8, against only ~1.4–1.5 in decode. The deepest request on each box cost 426.5 s (P2003, 242 823 tokens) and 409.0 s (P2006, 126 369 tokens), of which 423.9 s and 404.5 s respectively were prefill. Optimising the OCuLink box means attacking prefill, not decode.
+
 ## Deliberate differences and open variables
 
 - P2002's row is a different backend (ROCm build) and was measured in an earlier session; it is included as fleet context, not as part of this batch's measured set.
 - P2006 runs `--resident-budget-gib 44` (60 GiB RAM) where P2003 runs 24 GiB (46 GiB RAM); the RAM budget is therefore a confound in the cross-host rows and is not the only difference.
 - P2003 keeps `--mtp` and `--vision`; P2006 has both removed (missing pack, and about 0.9 GiB of the 8 GiB VRAM budget).
-- All rows are single-request, warm-service, non-streaming. Concurrency, cold boot, streaming TTFT and power draw are **not** in this comparison. Idle power for P2003 (14.19 W) and the missing power telemetry on P2006 (`power.draw` = `[N/A]` over the OCuLink path) are recorded in [the system sheets](HARDWARE-SYSTEM-SHEETS-2026-11-27.md), together with a later same-day 32-point spot check of both shipped windows (true median 49.22 tok/s on P2003 at 262 144, 33.11 tok/s on P2006 at 131 072).
+- Decode at a fixed configuration is a band, not a point. P2003 on the shipped 262 144 profile measured **47.30** (8 points), **49.22** (32 points) and **55.45** (16 points, sampled while ~3.1 GiB of the service was resident in swap) on the same day; the per-run minimum across those runs was 25.83 tok/s. Any decision that hinges on a difference smaller than ~15 % needs a repeat run. Every median in this document is recomputed from the published files in [`evidence/2026-11-27/bench/README.md`](../evidence/2026-11-27/bench/README.md), which also explains the two median definitions used across the repository.
+- All rows are single-request, warm-service, non-streaming. Concurrency, cold boot and streaming TTFT are **not** in this comparison. Link state and GPU power are: 14 one-second samples per box taken during a decode live in [`evidence/2026-11-27/link/`](../evidence/2026-11-27/link/README.md) — P2003 peaks at 162.38 W against a 170 W limit, P2006 reports `power.draw` = `[N/A]` over the OCuLink path in every sample, so no wattage is claimed for it. Idle power for P2003 is 14.19 W. A same-day 32-point spot check of both shipped windows gives true medians of 49.22 tok/s (P2003 at 262 144) and 33.11 tok/s (P2006 at 131 072).
 
 ## What this comparison does not claim
 
 - It does not claim that fast routing is safe for the agent line. Upstream turned the default back off citing repetition loops and worse long agentic runs (upstream issue #4402: 4.5/10 versus 5.6/10); the fleet brain P2002 deliberately keeps exact routing. The short probes published here (needle recall at 5/50/90 % depth, 40 unique codes with 0 duplicates) neither reproduce nor refute that regression.
-- It does not claim uniform long-context quality: on P2006 one needle was verified at three depths in one prompt family; on P2003 one needle at one depth.
+- It does not claim uniform long-context quality. Verified needle recalls: P2003 at 58 847 / 127 357 / 242 823 prompt tokens (depths 90 / 50 / 5 %) plus the earlier 248 514-token probe; P2006 at 49 045 / 88 201 / 126 369 plus the earlier 129 731-token run. Every one of those is a single needle in one prompt family — no multi-needle, no distractor and no adversarial long-context suite was run.
 - It does not claim reboot-stable behaviour on either host, and no firewall or isolation audit is implied by the published units.
 
 ## Contribution provenance

@@ -35,7 +35,7 @@ Read the complete [Public Security Review and Production Security Strategy](docs
 - [System specification sheets P2003 / P2006 (2026-11-27)](docs/HARDWARE-SYSTEM-SHEETS-2026-11-27.md)
 - [P2003 bring-up, 256k context and the route-prior A/B (2026-11-27)](logs/P2003/2026-11-27-strata-iq3s-bringup-256k-context-and-route-prior-ab.md)
 - [P2006 clean reinstall, OCuLink FLR and a 131 072-token window on 8 GiB (2026-11-27)](logs/P2006/2026-11-27-clean-reinstall-oculink-flr-and-128k-context.md)
-- [Raw measurement batch 2026-11-27 — sanitized benchmark JSON, harnesses, configuration copies](evidence/2026-11-27/README.md)
+- [Raw measurement batch 2026-11-27 — benchmark JSON, harnesses, configuration copies, stamped hardware probes, link telemetry, depth ladder](evidence/2026-11-27/README.md)
 - [Forward-looking audit checkpoint template](templates/AUDIT-CHECKPOINT.md)
 - [Tracking issues: security publishing gate, private evidence ledger and reproducibility](https://github.com/ViktorIXAI/claryel/issues)
 
@@ -45,7 +45,7 @@ The P2002 installation journal contains **operator-reported** findings; Git publ
 - [Architecture v0.1 — original trust boundaries](docs/ARCHITECTURE.md)
 - [Architecture v0.2 — vendor-neutral replaceable platform, artifact admission and fail-closed lifecycle](docs/ARCHITECTURE-V0.2-REPLACEABLE-PLATFORM.md)
 - [Owner-controlled implementation roadmap](docs/ROADMAP.md)
-- [P2002 and P1005 hardware testbeds](docs/HARDWARE-TESTBEDS.md)
+- [Hardware testbeds and evaluation roles (P2002, P2003, P2006, P1005)](docs/HARDWARE-TESTBEDS.md)
 - [Storage, encrypted keys, state indicators and deferred backup plan](docs/STORAGE-KEYS-AND-BACKUP-PLAN.md)
 - [Persistent 64 GB recovery USB standard](docs/PERSISTENT-RECOVERY-USB.md)
 - [EU / Italian legal design baseline](docs/LEGAL-BASELINE.md)

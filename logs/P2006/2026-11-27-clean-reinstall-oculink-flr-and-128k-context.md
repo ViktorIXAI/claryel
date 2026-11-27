@@ -43,6 +43,7 @@ user=<SERVICE_USER> host=<P2006_HOSTNAME> ip=P2006_LAN_IPV4
 | iGPU | Radeon 780M — reported by the Strata image as `gfx1103`, **not supported by the current Strata ROCm build**, so the iGPU is not an inference device here |
 | Discrete GPU | NVIDIA **GA107 [GeForce RTX 3050 8GB]** (`10de:2582` rev `a1`) at PCI `01:00.0`, subsystem ASUSTeK `1043:89bd`, VBIOS `94.07.68.40.59`, driver `580.178.04`, **8 192 MiB**; attached through **OCuLink** at **Gen4 x4** (the link parks at Gen1 x4 when idle and reports Gen4 x4 during decode); `power.draw` reads **[N/A]** over this path, so GPU wattage is not observable from software here |
 | OCuLink path | the GPU is the **only** device on the link: `01:00.0` sits under root port **`00:01.1`**, `LnkCap: Speed 16GT/s, Width x4`, with no switch or retimer between port and device. The NVMe is under `00:03.1` → bus `04`, and `00:04.1` → bus `64` is a USB4 tunnel — neither carries the GPU (an earlier row in this log implied otherwise; corrected in section 14). SMBIOS "slots" (`J6B2` x16, `J6B1`/`J6D1`/`J7B1`/`J8B4` x1, all `In Use`) are internal root-port descriptors: **the chassis has no usable PCIe card slot** |
+| GPU telemetry under decode | same 14-sample method: link `Gen4 x4`, utilisation 95–100 %, SM clock 2025–2047 MHz, **35 → 46 °C**; `power.draw` reads **`[N/A]` in every sample**, so no wattage is claimed for this box — raw rows in [`evidence/2026-11-27/link/`](../../evidence/2026-11-27/link/README.md) |
 | NIC | `enp128s0`-class interface named `enp2s0` (MAC redacted), `ethtool` supports `pumbg`, Wake-on set `d` → `g` |
 | Secure Boot | ENABLED |
 
@@ -227,6 +228,26 @@ Live read at publication time (TOOL_OBSERVED):
 - No claim that a reboot restores the GPU without the FLR unit — the FLR unit exists precisely because the driver path without it fails, but that sequence has not been observed at boot.
 - No claim about customer or non-lab deployments: everything here is CLARYEL-owned laboratory hardware.
 - No security certification; the endpoint listens on the lab LAN without an API key (`api_key: false`) and is only appropriate for a trusted network.
+
+## 18. Appended the same day: depth ladder re-run against the production service
+
+The ladder in section 11 was run manually before the profile was promoted. After promotion the
+same fixture was run again through the production service, three points, records in
+[`evidence/2026-11-27/depth/`](../../evidence/2026-11-27/depth/README.md):
+
+| Prompt tokens | Needle depth | Wall | Derived prefill throughput | Recall |
+| --- | --- | --- | --- | --- |
+| 49 045 | 90 % | 154.8 s | 326 tok/s | PASS |
+| 88 201 | 50 % | 183.0 s | 493 tok/s (cache-warm prefix) | PASS |
+| 126 369 (96 % of window) | 5 % | 409.0 s | 312 tok/s | PASS |
+
+Prefill is the bottleneck on this box: 404.5 s of the 409.0 s wall time of the deepest request
+is prefill, against a decode rate of ~33 tok/s. The 32 k–131 k decode comparison and the
+spot check are in the comparison document and in `evidence/2026-11-27/bench/`.
+
+Memory headroom after the ladder: swap used **11 MiB** and 8.7 GiB of RAM available, i.e. the
+126 369-token request stayed inside the `q4_0` + `--vram-reserve-mib 512` budget. By contrast
+P2003 held 3.08 GiB of swap after its deepest run — see the P2003 log, section 20.
 
 ## Contribution provenance
 

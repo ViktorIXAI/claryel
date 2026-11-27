@@ -1,0 +1,206 @@
+{
+  "checkpoint_host": "P2003",
+  "label_en": "P2003 production profile: ctx 262144, STRATA_ROUTE_PRIOR=1.5, engine 0.1.69, window unchanged — decode sampled while part of the service was resident in swap, about 30 minutes after the 242 823-token depth run",
+  "label_original": "p2003-swapped-state-ctx262144 (operator label, English)",
+  "endpoint": "http://P2003_LAN_IPV4:8080/v1 (placeholder, see configs/README.md)",
+  "sanitization": "removed: LAN address; response text samples are the harness fixtures themselves (English) and are kept",
+  "model": "qwen3.8-flash-next-iq3_s",
+  "ts": "2026-11-27 19:28:59",
+  "max_context": 262144,
+  "status": {
+    "value": "loaded"
+  },
+  "memory_state_kib": {
+    "mem_total": 48460472,
+    "mem_available_before": 14921604,
+    "mem_available_after": 15569312,
+    "swap_total": 8388604,
+    "swap_used_before": 3233536,
+    "swap_used_after": 3427328,
+    "source": "/proc/meminfo read over SSH before and after the run",
+    "note": "swap usage grew rather than shrank during the run, so the service was genuinely partly swapped at sample time; no restart or cache drop was performed"
+  },
+  "decode_tps_median": 55.45,
+  "decode_tps_min": 25.83,
+  "decode_tps_max": 61.04,
+  "decode_tps_median_note": "decode_tps_median here is the true median as emitted by the English harness; decode_tps_median_upper_middle below reproduces the legacy field definition used by the earlier files in this directory",
+  "decode_tps_median_upper_middle": 56.05,
+  "decode_tps_points": 16,
+  "decode_tps_tier_medians": {
+    "code": {
+      "n": 4,
+      "decode_tps_median_true": 54.47,
+      "decode_tps_median_upper_middle": 58.23,
+      "min": 36.18,
+      "max": 60.56
+    },
+    "long": {
+      "n": 4,
+      "decode_tps_median_true": 56.28,
+      "decode_tps_median_upper_middle": 57.7,
+      "min": 43.22,
+      "max": 60.3
+    },
+    "sustained_1024": {
+      "n": 4,
+      "decode_tps_median_true": 53.67,
+      "decode_tps_median_upper_middle": 56.05,
+      "min": 50.71,
+      "max": 58.04
+    },
+    "tool_turn": {
+      "n": 4,
+      "decode_tps_median_true": 55.09,
+      "decode_tps_median_upper_middle": 58.13,
+      "min": 25.83,
+      "max": 61.04
+    }
+  },
+  "verdict_en": "No decode penalty observed from swap residency: 55.45 tok/s median against 49.22 tok/s from the earlier same-day spot check on the same profile. This is NOT read as an improvement caused by swapping — the day's 262144-window medians span 47.30 to 55.45 and the single-run minimum here is 25.83 tok/s, so the honest statement is that a 3.1 GiB swap spill at 242 823 prompt tokens did not damage decode at this scale.",
+  "runs": [
+    {
+      "completion_tokens": 60,
+      "prompt_tokens": 60,
+      "wall_s": 2.323,
+      "tier": "tool_turn",
+      "pass": 1,
+      "decode_tps": 25.83,
+      "text_head_kept": ""
+    },
+    {
+      "completion_tokens": 59,
+      "prompt_tokens": 60,
+      "wall_s": 1.015,
+      "tier": "tool_turn",
+      "pass": 2,
+      "decode_tps": 58.13,
+      "text_head_kept": "Paris, Berlin, Madrid, Danube"
+    },
+    {
+      "completion_tokens": 60,
+      "prompt_tokens": 60,
+      "wall_s": 1.153,
+      "tier": "tool_turn",
+      "pass": 3,
+      "decode_tps": 52.04,
+      "text_head_kept": ""
+    },
+    {
+      "completion_tokens": 60,
+      "prompt_tokens": 60,
+      "wall_s": 0.983,
+      "tier": "tool_turn",
+      "pass": 4,
+      "decode_tps": 61.04,
+      "text_head_kept": ""
+    },
+    {
+      "completion_tokens": 220,
+      "prompt_tokens": 70,
+      "wall_s": 6.08,
+      "tier": "code",
+      "pass": 1,
+      "decode_tps": 36.18,
+      "text_head_kept": "```python\nimport re\nfrom collections import Counter\n\ndef top_5_word_frequencies(text: str) -> list[tuple[str, int]]:\n   "
+    },
+    {
+      "completion_tokens": 220,
+      "prompt_tokens": 70,
+      "wall_s": 3.778,
+      "tier": "code",
+      "pass": 2,
+      "decode_tps": 58.23,
+      "text_head_kept": "```python\nimport re\nfrom collections import Counter\n\ndef top_5_word_frequencies(text: str) -> list[tuple[str, int]]:\n   "
+    },
+    {
+      "completion_tokens": 203,
+      "prompt_tokens": 70,
+      "wall_s": 4.003,
+      "tier": "code",
+      "pass": 3,
+      "decode_tps": 50.71,
+      "text_head_kept": "```python\nimport re\nfrom collections import Counter\n\ndef top_5_word_frequencies(text: str):\n    words = re.findall(r\"\\b["
+    },
+    {
+      "completion_tokens": 220,
+      "prompt_tokens": 70,
+      "wall_s": 3.633,
+      "tier": "code",
+      "pass": 4,
+      "decode_tps": 60.56,
+      "text_head_kept": "```python\nimport re\nfrom collections import Counter\n\ndef top_5_word_frequencies(text: str):\n    \"\"\"\n    Count word frequ"
+    },
+    {
+      "completion_tokens": 400,
+      "prompt_tokens": 85,
+      "wall_s": 9.254,
+      "tier": "long",
+      "pass": 1,
+      "decode_tps": 43.22,
+      "text_head_kept": ""
+    },
+    {
+      "completion_tokens": 400,
+      "prompt_tokens": 85,
+      "wall_s": 7.291,
+      "tier": "long",
+      "pass": 2,
+      "decode_tps": 54.86,
+      "text_head_kept": ""
+    },
+    {
+      "completion_tokens": 400,
+      "prompt_tokens": 85,
+      "wall_s": 6.633,
+      "tier": "long",
+      "pass": 3,
+      "decode_tps": 60.3,
+      "text_head_kept": ""
+    },
+    {
+      "completion_tokens": 400,
+      "prompt_tokens": 85,
+      "wall_s": 6.932,
+      "tier": "long",
+      "pass": 4,
+      "decode_tps": 57.7,
+      "text_head_kept": ""
+    },
+    {
+      "completion_tokens": 1024,
+      "prompt_tokens": 85,
+      "wall_s": 17.643,
+      "tier": "sustained_1024",
+      "pass": 1,
+      "decode_tps": 58.04,
+      "text_head_kept": "Below is a practical, step-by-step way to build a homelab using **four servers** while covering **power, network, storag"
+    },
+    {
+      "completion_tokens": 1024,
+      "prompt_tokens": 85,
+      "wall_s": 18.268,
+      "tier": "sustained_1024",
+      "pass": 2,
+      "decode_tps": 56.05,
+      "text_head_kept": "Below is a practical, step-by-step way to build a 4-server homelab that covers **power, network, storage, fault toleranc"
+    },
+    {
+      "completion_tokens": 1024,
+      "prompt_tokens": 85,
+      "wall_s": 20.193,
+      "tier": "sustained_1024",
+      "pass": 3,
+      "decode_tps": 50.71,
+      "text_head_kept": "Below is a practical, step-by-step way to build a small homelab using **four servers**, covering **power, network, stora"
+    },
+    {
+      "completion_tokens": 1024,
+      "prompt_tokens": 85,
+      "wall_s": 19.964,
+      "tier": "sustained_1024",
+      "pass": 4,
+      "decode_tps": 51.29,
+      "text_head_kept": "Below is a practical, step-by-step way to build a homelab using **four servers** and covering the four key areas you men"
+    }
+  ]
+}

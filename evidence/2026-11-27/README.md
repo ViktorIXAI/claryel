@@ -9,11 +9,20 @@ This batch is the first CLARYEL evidence set that ships raw measurement files (n
 ```
 evidence/2026-11-27/
   README.md                        this file
-  bench/*.json                     12 decode benchmark runs (10 with 8 decode points each,
-                                   2 same-day spot checks with 32 decode points each)
+  bench/README.md                  manifest of every run below, medians recomputed from the files
+  bench/*.json                     13 decode benchmark runs (10 with 8 decode points each,
+                                   2 same-day spot checks with 32 decode points each,
+                                   1 16-point check taken in a partly swapped state)
+  hardware/                        stamped platform/GPU/link probes behind the system sheets
+  link/                            14 GPU samples per box taken during decode (link, watts,
+                                   utilisation, temperature, SM clock)
+  depth/                           6 depth-ladder records at the shipped windows (JSONL)
+                                   + README with derived prefill throughput
   harness/strata_bench_en.py       benchmark harness (English re-creation)
   harness/needle_recall_check_en.py  needle + anti-repetition quality gate
   harness/depth_probe_en.py        context-depth ladder probe
+  harness/depth_probe_json_en.py   same ladder, machine-readable JSON records
+  harness/pcie_link_sampler.sh     link/power sampler run concurrently with a decode
   configs/README.md                placeholder substitution map and apply notes
   configs/P2003/*                  systemd unit, launch profile, modprobe/modules-load/sysctl
   configs/P2006/*                  as above plus gpu-flr (FLR) and strata-warm units/scripts

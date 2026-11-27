@@ -1,0 +1,17 @@
+HOST=P2003 machine_id=<withheld; private ledger entry for P2003>
+  sys_vendor = ASUS
+  product_name = System Product Name
+  board_name = Pro Q870I-C
+  board_vendor = ASUSTeK COMPUTER INC.
+  bios_vendor = American Megatrends Inc.
+  bios_version = 3020
+  bios_date = 04/28/2026
+  chassis=3
+  cpu=Intel(R) Core(TM) Ultra 7 265 sockets= cores=20
+  gpu_lspci=00:02.0 VGA compatible controller [0300]: Intel Corporation Arrow Lake-U [Intel Graphics] [8086:7d67] (rev 06)|02:00.0 VGA compatible controller [0300]: NVIDIA Corporation GA106 [GeForce RTX 3060] [10de:2544] (rev a1)|80:14.5 Non-VGA unclassified device [0000]: Intel Corporation Device [8086:7f2f] (rev 10)|
+  rootport=0000:00:06.0
+  rootport_link=                LnkCap: Port #13, Speed 32GT/s, Width x16, ASPM L1, Exit Latency L1 <64us|            LnkSta: Speed 2.5GT/s, Width x16|
+  nvme=nvme0n1  1.9T Lexar SSD NM1090 PRO 2TB nvme|
+  nvme_link=0000:01:00.0 32.0 GT/s PCIex4 -> 32.0 GT/s PCIex4|
+  net=lo               UNKNOWN        127.0.0.1/8 |enp128s31f6      UP             P2003_LAN_IPV4/24 metric 100 |
+  driver=580.178.04 kernel=6.8.0-151-generic

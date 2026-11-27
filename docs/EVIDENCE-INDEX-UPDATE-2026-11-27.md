@@ -10,8 +10,11 @@
 | `logs/P2006/2026-11-27-clean-reinstall-oculink-flr-and-128k-context.md` | narrative log, `TOOL_OBSERVED` + `OWNER_REPORTED` | reinstall access, OCuLink FLR finding, transfer, 32k benchmark, 131 072-token window, depth ladder, corrections ledger |
 | `docs/INFERENCE-DECODE-COMPARISON-2026-11-27.md` | analysis | routing / engine-version / context-window / KV-format variables separated |
 | `docs/HARDWARE-SYSTEM-SHEETS-2026-11-27.md` | hardware sheet | full platform/GPU/link/power specification of P2003 and P2006, one stamped probe per row, incl. the three hardware corrections issued the same day |
-| `evidence/2026-11-27/bench/*.json` (12 files) | raw measurement | sanitized: LAN address and response-text samples removed, true median added |
-| `evidence/2026-11-27/harness/*.py` (3 files) | reproducible tooling | English re-creations of the executed probes and harness |
+| `evidence/2026-11-27/bench/*.json` (13 files) + `bench/README.md` | raw measurement | sanitized: LAN address and response-text samples removed, true median added; the README manifest recomputes every median from the files |
+| `evidence/2026-11-27/harness/*.py` (4 files) + `harness/pcie_link_sampler.sh` | reproducible tooling | English re-creations of the executed probes and harness |
+| `evidence/2026-11-27/hardware/**` (3 files) | stamped hardware probe output | the rows behind the system sheets, machine-id and LAN address placeholdered |
+| `evidence/2026-11-27/link/**` (3 files) | link/power telemetry during decode | 14 one-second samples per box; the `[N/A]` wattage gap on P2006 is shown rather than filled |
+| `evidence/2026-11-27/depth/**` (3 files) | depth ladder at the shipped windows | 6 records, all verified needle recalls up to 93 % (P2003) and 96 % (P2006) of the window; `decode_tps` there is end-to-end, not decode |
 | `evidence/2026-11-27/configs/**` (16 files) | configuration record | systemd units, launch profiles, modprobe/modules-load/sysctl, FLR and warm scripts, placeholdered |
 
 ## Kept in the private ledger (not published)

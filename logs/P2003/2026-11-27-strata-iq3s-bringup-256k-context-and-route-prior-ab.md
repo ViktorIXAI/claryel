@@ -49,6 +49,7 @@ Collected by the agent over SSH (TOOL_OBSERVED):
 | Storage | **Lexar NM1090 PRO 2 TB** NVMe (controller Longsys `1d97:2508`) in the board's Gen5-capable M.2 slot, trained `32.0 GT/s x4`; GPT: 344 GB `/` (15 GB used) and 1.5 TB `/home` (84 GB used). Drive serial withheld |
 | SMBIOS slots | `PCIEX16(G5)` x16 long (In Use, holds the GPU), `M.2` x4 Socket 3 (In Use, holds the NVMe), `M.2(WIFI)` x1 (In Use) |
 | Idle power / link state | GPU limit 170 W (range 100–187 W), measured idle draw **14.19 W**, 38–39 °C, fan 0 %; the PCIe link parks at **Gen1 x16** when idle and reports **Gen4 x16** under decode |
+| GPU telemetry under decode | 14 one-second `nvidia-smi` samples taken while a 700-token request was generating: link `Gen4 x16`, draw **62.28 → 162.38 W** (95 % of the 170 W limit, never above), utilisation 82–100 %, **46 → 57 °C**, SM clock 1972–1995 MHz — raw rows in [`evidence/2026-11-27/link/`](../../evidence/2026-11-27/link/README.md) |
 | Wireless | `wlp131s0f0` present, DOWN (unused) |
 | Secure Boot | ENABLED |
 | NIC | `enp128s31f6` (MAC redacted); **no `Wake-on` field, so Wake-on-LAN is not available on this NIC** |
@@ -254,6 +255,33 @@ From a live read of the host at publication time (TOOL_OBSERVED):
 - 484 s for a 248 514-token prompt is a measured single sample, not a percentile distribution.
 - No claim that 256k recall generalizes: one needle, one depth, one prompt size on P2003.
 - Nothing on P2002 was changed; the P2002 agent line keeps exact routing (`PRIOR=0`) deliberately.
+
+## 20. Appended the same day: depth ladder at the shipped 262 144 window
+
+Three English-fixture runs against the running production service (no restart, no profile
+change), machine-readable records in
+[`evidence/2026-11-27/depth/`](../../evidence/2026-11-27/depth/README.md). `pass` in those
+records is a recall assertion: both needle values appear in the answer.
+
+| Prompt tokens | Needle depth | Wall | Derived prefill throughput | Recall |
+| --- | --- | --- | --- | --- |
+| 58 847 | 90 % | 103.0 s | 587 tok/s | PASS |
+| 127 357 | 50 % | 134.0 s | 971 tok/s (cache-warm prefix) | PASS |
+| 242 823 (93 % of window) | 5 % | 426.5 s | 573 tok/s | PASS |
+
+The `decode_tps` field in those records (0.30–1.34) is `completion_tokens / wall_s` and is
+**end-to-end, dominated by prefill** — it is not comparable to the decode medians of section 9
+and must not be quoted as a token rate. The harness now writes that clarification into every
+record it emits.
+
+A memory side effect of the deepest run was recorded about 30 minutes later: `/proc/meminfo`
+showed **3.08 GiB of swap in use** (of 8 GiB) with 14.2 GiB available, i.e. the 242 823-token
+request moved part of the service into swap and it did not return on its own. A 16-point decode
+run taken in that state on the same profile measured **55.45 tok/s**
+(`p2003-j-post-248k-depth-swapped-state-ctx262144.json`), against 49.22 earlier the same day, so
+the spill did not degrade decode at this scale — and this is deliberately **not** presented as an
+improvement caused by swapping. No restart, cache drop or profile change was made. The 262 144
+window on this box should be quoted as a band: 47.30 / 49.22 / 55.45 for 8 / 32 / 16 points.
 
 ## Contribution provenance
 

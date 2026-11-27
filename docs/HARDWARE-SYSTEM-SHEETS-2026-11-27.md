@@ -52,9 +52,9 @@ and they are what makes a build sheet reproducible.
 | Physical path | motherboard root port **`00:06.0`**, `LnkCap: Speed 32GT/s, Width x16, ASPM L1`, slot descriptor `PowerLimit 75W`; no switch or retimer between port and card |
 | Electrical ceiling | device `max_link_speed = 16.0 GT/s`, `max_link_width = x16` → **Gen4 ×16**, even though the slot is Gen5-capable |
 | Link state at idle | `pcie.link.gen.current = 1`, `width = x16`, SM clock `210 MHz` — the link **parks at Gen1 when idle** (ASPM/clock management) |
-| Link state under decode | `pcie.link.gen.current = 4`, `width = x16`, SM clock `2160 MHz`, utilisation ~25 % |
-| Power | limit `170 W` (min 100 W, max 187 W); idle draw **14.19 W**; `power.draw` is reported normally |
-| Thermal | 38–39 °C at idle, fan 0 % (stop mode) |
+| Link state under decode | `pcie.link.gen.current = 4`, `width = x16`, SM clock `1972–1995 MHz`, utilisation 82–100 % during the sampler window (an earlier between-requests snapshot read ~25 %) |
+| Power | limit `170 W` (min 100 W, max 187 W); idle draw **14.19 W**; samples during a live decode ramp `62.28 → 162.38 W`, i.e. **95 % of the limit at peak**, never above it — see [`evidence/2026-11-27/link/`](../evidence/2026-11-27/link/README.md); `power.draw` is reported normally |
+| Thermal | 38–39 °C at idle, fan 0 % (stop mode); 46 → 57 °C across the 14-sample decode window |
 | Integrated GPU | Intel Arrow Lake-U `8086:7d67` at `00:02.0` — owns the console, not an inference device |
 
 **Method note:** a PCIe link read while the GPU is idle is not a link *capability*. On this
@@ -113,9 +113,9 @@ the wired NIC and the wireless module all stay on the motherboard.
 | Driver | `580.178.04` |
 | Link ceiling | `max_link_speed = 16.0 GT/s`, `max_link_width = x4` — **the lane group is wired for 4 lanes**; the port never reports more than ×4 |
 | Link state at idle | `pcie.link.gen.current = 1`, `width = x4`, SM clock `210 MHz` |
-| Link state under decode | `pcie.link.gen.current = 4`, `width = x4`, SM clock `1965–2100 MHz`, utilisation 21–28 % |
-| Power | `power.limit 115 W` (min 50 W, max 130 W — the card's own default range, never changed by us); **`power.draw` returns `[N/A]` over this path**, so instantaneous GPU power is not observable from software and must be metered externally |
-| Thermal | 29–30 °C at idle, 34 °C during a short decode sample, fan 0 % |
+| Link state under decode | `pcie.link.gen.current = 4`, `width = x4`, SM clock `2025–2047 MHz`, utilisation 95–100 % during the sampler window (an earlier between-requests snapshot read 21–28 %) |
+| Power | `power.limit 115 W` (min 50 W, max 130 W — the card's own default range, never changed by us); **`power.draw` returns `[N/A]` in every decode sample**, so instantaneous GPU power is not observable from software and must be metered externally |
+| Thermal | 29–30 °C at idle, 35 → 46 °C across the 14-sample decode window, fan 0 % |
 | VRAM | 8192 MiB; **7387 MiB occupied at idle** by the loaded model |
 | iGPU role | Radeon 780M is `gfx1103`, **not supported by the current Strata ROCm build**, so it drives the console only |
 
@@ -188,6 +188,26 @@ open observation, not explained away. Raw files:
 `bench/p2003-i-spotcheck-ctx262144-prior-1.5.json`,
 `bench/p2006-c-spotcheck-ctx131072-prior-1.5.json`.
 
+### 3.2 End-to-end latency at the shipped windows (depth ladder, same day)
+
+A needle fixture pushed to the edge of each window, one request per row, production profiles,
+no restart — raw records in
+[`evidence/2026-11-27/depth/`](../evidence/2026-11-27/depth/README.md). Every row is a
+**verified recall** of the needle values, not just a completed request.
+
+| Box | Prompt tokens (share of window) | Wall | Derived prefill throughput |
+| --- | --- | --- | --- |
+| P2003 | 58 847 (22 %) | 103.0 s | 587 tok/s |
+| P2003 | 127 357 (49 %) | 134.0 s | 971 tok/s (cache-warm prefix) |
+| P2003 | **242 823 (93 %)** | 426.5 s | 573 tok/s |
+| P2006 | 49 045 (37 %) | 154.8 s | 326 tok/s |
+| P2006 | 88 201 (67 %) | 183.0 s | 493 tok/s (cache-warm prefix) |
+| P2006 | **126 369 (96 %)** | 409.0 s | 312 tok/s |
+
+The engineering consequence: the two boxes differ by ~1.4–1.5× in **decode** but by ~1.8× in
+**prefill**, so on P2006 the wall time of a long request is almost entirely prefill — 404.5 s
+of its 409 s. Any speed-up effort on the OCuLink box should target prefill, not decode.
+
 ## 4. Corrections triggered by this sheet
 
 | Wrong published statement | Corrected value | Why it was wrong |
@@ -198,6 +218,39 @@ open observation, not explained away. Raw files:
 
 Each correction is also recorded in the corrections ledger of the affected log, and none
 was applied by silently editing history.
+
+## 5. Evidence behind these rows
+
+| Directory | Contents |
+| --- | --- |
+| [`evidence/2026-11-27/hardware/`](../evidence/2026-11-27/hardware/README.md) | the stamped probe output each platform/GPU/link row was written from, as collected (machine-id and LAN address replaced by placeholders) |
+| [`evidence/2026-11-27/link/`](../evidence/2026-11-27/link/README.md) | 14 one-second GPU samples per box taken **during** a decode: link generation, width, wattage, utilisation, temperature, SM clock |
+| [`evidence/2026-11-27/bench/`](../evidence/2026-11-27/README.md) | 12 decode benchmark runs, including the two 32-point spot checks of section 3.1 |
+| [`evidence/2026-11-27/configs/`](../evidence/2026-11-27/configs/README.md) | systemd units, launch profiles, modprobe/modules-load/sysctl, the FLR and warm-up scripts |
+| [`evidence/2026-11-27/harness/`](../evidence/2026-11-27/README.md) | the runnable probes: benchmark, needle/anti-repetition gate, depth ladder, JSON depth ladder, PCIe link sampler |
+
+## 6. Storage expansion paths considered — not purchased, not installed
+
+`OWNER_REPORTED`, and **NOT_TESTED**: nothing below was bought, plugged in or benchmarked.
+
+The owner shared a product listing on 2026-11-27 (a screenshot, transcribed by the local
+vision model, so the digits are as-read and could be misread): **eMagTech "Adattatore da SSD
+M.2 NVMe A PCI-E 4.0 X16"** — an M-key M.2 NVMe carrier that plugs into a PCI-E slot,
+supporting 2230/2242/2260/2280 drives, with an `X16` variant listed at 15.49 € and an `X4`
+variant at 16.79 € on an Italian storefront.
+
+What the measured inventories say about it:
+
+- **P2006 cannot use it at all**: the chassis has no usable PCI-E card slot (section 2.2),
+  and its one external link — OCuLink — is already carrying the GPU, which is the only
+  device that link negotiates with.
+- **P2003 has no free landing site either**: `PCIEX16(G5)` holds the RTX 3060, `M.2` holds the
+  2 TB boot drive, `M.2(WIFI)` is populated. The adapter would only make sense by moving the
+  GPU to another host or by using a second long slot that this mini-ITX board does not have.
+- **Capacity is not the current constraint**: `/home` on P2003 has 84 GB used of 1.5 TB, and
+  on P2006 83 GB of 620 GB; a second copy of the ≈81 GiB model pack fits on both boxes today.
+
+Recorded so that a later decision has the measured slot map next to the part that prompted it.
 
 ## Contribution provenance
 

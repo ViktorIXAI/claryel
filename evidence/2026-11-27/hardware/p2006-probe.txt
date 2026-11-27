@@ -1,0 +1,17 @@
+HOST=P2006 machine_id=<withheld; private ledger entry for P2006>
+  sys_vendor = Micro Computer (HK) Tech Limited
+  product_name = AI Series
+  board_name = F8BSC
+  board_vendor = Shenzhen Meigao Electronic Equipment Co.,Ltd
+  bios_vendor = American Megatrends International, LLC.
+  bios_version = 1.07
+  bios_date = 04/11/2025
+  chassis=35
+  cpu=AMD Ryzen 7 255 w/ Radeon 780M Graphics sockets= cores=16
+  gpu_lspci=01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GA107 [GeForce RTX 3050 8GB] [10de:2582] (rev a1)|c5:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix3 [1002:1900] (rev ba)|
+  rootport=0000:00:01.1
+  rootport_link=                LnkCap: Port #0, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us|            LnkSta: Speed 2.5GT/s, Width x4|
+  nvme=nvme0n1 931.5G Seagate ZP1000GM30063 nvme|
+  nvme_link=0000:04:00.0 16.0 GT/s PCIex4 -> 16.0 GT/s PCIex4|
+  net=lo               UNKNOWN        127.0.0.1/8 |enp2s0           UP             P2006_LAN_IPV4/24 metric 100 |
+  driver=580.178.04 kernel=6.8.0-151-generic
