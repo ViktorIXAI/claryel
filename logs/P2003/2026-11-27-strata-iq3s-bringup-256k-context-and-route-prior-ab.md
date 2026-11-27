@@ -21,7 +21,7 @@ Target contract:
 
 ## 2. Access acquisition (owner-executed)
 
-Initial probe: the host answered ICMP (0.72 ms), banner `OpenSSH_9.6p1 Ubuntu-3ubuntu13.20`, only TCP/22 open out of ten probed ports, no reverse DNS. Ten candidate logins (`claryel`, `claryel001`, `viktor`, `admin`, `b2003`, `p2003`, `root` and variants) and five available SSH keys all returned `Permission denied (publickey,password)`. Access classification at that point: **NONE**. The agent stopped and asked the owner for an access bootstrap instead of guessing credentials.
+Initial probe: the host answered ICMP (0.72 ms), banner `OpenSSH_9.6p1 Ubuntu-3ubuntu13.20`, only TCP/22 open out of ten probed ports, no reverse DNS. Ten candidate logins derived from the fleet's naming conventions (service account, operator-name, generic admin, host-code variants, and `root`) and five available SSH keys all returned `Permission denied (publickey,password)`. Access classification at that point: **NONE**. The agent stopped and asked the owner for an access bootstrap instead of guessing credentials. The literal candidate list is deliberately not published: it would hand an attacker a validated username shortlist for this fleet.
 
 The owner ran the key-installation and sudo-bootstrap block himself on the host (owner-supplied transcript, not independently authenticated):
 
@@ -236,6 +236,7 @@ From a live read of the host at publication time (TOOL_OBSERVED):
 | Recall correctness at 30k | **Not established at that time** | Both probes had empty `content` due to `max_tokens`; re-run later with a proper budget and a needle task |
 | Uniqueness test with 60 codes showing 1 duplicate | **Withdrawn as evidence** | Parser fell back to `reasoning_content`; replaced by the content-only 40-code test |
 | Medians quoted in the private working log | **Superseded** | Section 9 states one metric definition and recomputes from the published JSONs |
+| Candidate SSH login names listed verbatim in section 2 | **Withdrawn from the published text** | Removed after publication review: a published shortlist of account-name candidates is an attack aid. The probe outcome (all ten rejected) is unchanged |
 | Root cause of the file-tier 503 | **Unresolved** | Published as an open observation rather than assigned a cause |
 
 ## 19. Explicit non-claims
