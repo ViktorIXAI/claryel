@@ -1,0 +1,100 @@
+{
+ "checkpoint_host": "P2006",
+ "label_en": "P2006 A/B route prior OFF (exact routing), ctx 32768, resident 44 GiB",
+ "label_original": "translated from the operator label of the run (source language: Russian)",
+ "endpoint": "http://P2006_LAN_IPV4:8080/v1 (placeholder, see configs/README.md)",
+ "sanitization": "removed: LAN address, response text samples; nothing else modified",
+ "model": "qwen3.8-flash-next-iq3_s",
+ "ts": "2026-11-27 15:04:05",
+ "max_context": 32768,
+ "status": {
+  "value": "loaded"
+ },
+ "decode_tps_median": 25.27,
+ "decode_tps_min": 14.43,
+ "decode_tps_max": 26.07,
+ "decode_tps_median_note": "decode_tps_median above is the harness field computed as sorted(values)[len(values)//2], i.e. the upper-middle value for 8 values, NOT a true median; see harness README",
+ "decode_tps_median_true": 24.98,
+ "decode_tps_points": 8,
+ "runs": [
+  {
+   "completion_tokens": 48,
+   "prompt_tokens": 67,
+   "wall_s": 4.224,
+   "tier": "warmup",
+   "text_head_omitted": "response text removed: the run used Russian prompts and the publication language policy is English-only; token counts and timings are unchanged"
+  },
+  {
+   "completion_tokens": 60,
+   "prompt_tokens": 67,
+   "wall_s": 4.157,
+   "tier": "tool_turn",
+   "pass": 1,
+   "decode_tps": 14.43,
+   "text_head_omitted": "response text removed: the run used Russian prompts and the publication language policy is English-only; token counts and timings are unchanged"
+  },
+  {
+   "completion_tokens": 60,
+   "prompt_tokens": 67,
+   "wall_s": 2.304,
+   "tier": "tool_turn",
+   "pass": 2,
+   "decode_tps": 26.04,
+   "text_head_omitted": "response text removed: the run used Russian prompts and the publication language policy is English-only; token counts and timings are unchanged"
+  },
+  {
+   "completion_tokens": 220,
+   "prompt_tokens": 75,
+   "wall_s": 11.183,
+   "tier": "code",
+   "pass": 1,
+   "decode_tps": 19.67,
+   "text_head_omitted": "response text removed: the run used Russian prompts and the publication language policy is English-only; token counts and timings are unchanged"
+  },
+  {
+   "completion_tokens": 220,
+   "prompt_tokens": 75,
+   "wall_s": 8.439,
+   "tier": "code",
+   "pass": 2,
+   "decode_tps": 26.07,
+   "text_head_omitted": "response text removed: the run used Russian prompts and the publication language policy is English-only; token counts and timings are unchanged"
+  },
+  {
+   "completion_tokens": 400,
+   "prompt_tokens": 91,
+   "wall_s": 18.479,
+   "tier": "long",
+   "pass": 1,
+   "decode_tps": 21.65,
+   "text_head_omitted": "response text removed: the run used Russian prompts and the publication language policy is English-only; token counts and timings are unchanged"
+  },
+  {
+   "completion_tokens": 400,
+   "prompt_tokens": 91,
+   "wall_s": 16.195,
+   "tier": "long",
+   "pass": 2,
+   "decode_tps": 24.7,
+   "text_head_omitted": "response text removed: the run used Russian prompts and the publication language policy is English-only; token counts and timings are unchanged"
+  },
+  {
+   "completion_tokens": 1024,
+   "prompt_tokens": 91,
+   "wall_s": 39.387,
+   "tier": "sustained_1024",
+   "pass": 1,
+   "decode_tps": 26.0,
+   "text_head_omitted": "response text removed: the run used Russian prompts and the publication language policy is English-only; token counts and timings are unchanged"
+  },
+  {
+   "completion_tokens": 1024,
+   "prompt_tokens": 91,
+   "wall_s": 40.515,
+   "tier": "sustained_1024",
+   "pass": 2,
+   "decode_tps": 25.27,
+   "text_head_omitted": "response text removed: the run used Russian prompts and the publication language policy is English-only; token counts and timings are unchanged"
+  }
+ ]
+}

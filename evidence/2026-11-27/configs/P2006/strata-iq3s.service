@@ -1,0 +1,20 @@
+[Unit]
+Description=Strata IQ3_S (RTX 3050 OCuLink, P2006)
+After=network-online.target gpu-flr.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<SERVICE_USER>
+WorkingDirectory=$SERVICE_HOME/Strata-app/terminal
+ExecStart=$SERVICE_HOME/Strata-app/venv/bin/python strata.py serve --profile $SERVICE_HOME/Strata-data/launch/iq3_s-p2006.json --host 0.0.0.0 --port 8080 --offline
+Restart=on-failure
+RestartSec=15
+LimitMEMLOCK=infinity
+LimitNOFILE=65536
+TimeoutStartSec=3600
+Environment=STRATA_RESIDENT_HEADROOM_GIB=8
+Environment=STRATA_ROUTE_PRIOR=1.5
+
+[Install]
+WantedBy=multi-user.target

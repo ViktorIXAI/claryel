@@ -1,0 +1,12 @@
+[Unit]
+Description=FLR reset for OCuLink RTX 3050 before Strata
+After=systemd-modules-load.service
+Before=strata-iq3s.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/gpu-flr
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

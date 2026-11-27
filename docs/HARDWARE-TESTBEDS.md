@@ -8,8 +8,12 @@ CLARYEL uses two distinct physical machines with complementary purposes. **The f
 | --- | --- | ---: | --- |
 | **P2002** | ASUS ATX, 64 GB RAM, AMD GPU with 16 GB VRAM | **€2,500** | Primary architecture deployment, system configuration, integration, security controls and end-to-end verification |
 | **P1005** | ASUS server, 32 GB DDR4 RAM, NVIDIA Tesla P100 16 GB GPU | **€1,000** | Budget hardware performance, feasibility and real-world task testing; selectively reproduce only what each experiment requires |
+| **P2003** | mini-ITX host, Intel Core Ultra 7 265 (20 threads), 46 GB DDR5-5600, NVIDIA RTX 3060 12 GB (internal `x16` Gen4), 1.8 TB NVMe system disk | cost not yet recorded by the owner | Dedicated inference node: 81 GiB model, context-window ceiling experiments, routing A/B. See [its 2026-11-27 log](../logs/P2003/2026-11-27-strata-iq3s-bringup-256k-context-and-route-prior-ab.md) |
+| **P2006** | small-form-factor host (Minisforum AI X1 chassis, AMD Ryzen 7 255 + Radeon 780M iGPU), 60 GB DDR5-5600, 931 GiB NVMe, **NVIDIA RTX 3050 8 GB added through OCuLink at Gen4 x4** | cost not yet recorded by the owner | Low-VRAM feasibility node: whether a 128k-token window is reachable on 8 GiB. See [its 2026-11-27 log](../logs/P2006/2026-11-27-clean-reinstall-oculink-flr-and-128k-context.md) |
 
-**GPU identification:** The owner confirmed that P1005 uses an **NVIDIA Tesla P100 16 GB** GPU. A live inventory check remains part of benchmark reproducibility; no uncertainty about the intended model name remains.
+**Two hosts were added to the fleet on 2026-11-27 and are the subject of the first raw-evidence batch in this repository:** [host and measurement comparison](INFERENCE-DECODE-COMPARISON-2026-11-27.md), [evidence batch](../evidence/2026-11-27/README.md). Their costs have not been recorded by the owner, so no cost-per-task figure is claimed for them.
+
+**GPU identification:** The owner confirmed that P1005 uses an **NVIDIA Tesla P100 16 GB** GPU. A live inventory check remains part of benchmark reproducibility; no uncertainty about the intended model name remains. On P2003 and P2006 the GPU identity was read live from `nvidia-smi` and `lspci` (P2006's card only became usable after a PCIe function-level reset; see the P2006 log).
 
 ## Evaluation design
 

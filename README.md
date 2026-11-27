@@ -1,6 +1,6 @@
 # CLARYEL
 
-**Status: architecture proposal with laboratory implementation in progress on P2002. Not production-ready. No security certification or legal compliance is claimed.**
+**Status: architecture proposal with laboratory implementation in progress on P2002, plus two dedicated inference nodes P2003 and P2006 commissioned on 2026-11-27. Not production-ready. No security certification or legal compliance is claimed.**
 
 CLARYEL is an experimental, offline-first local AI system intended for privacy-sensitive environments. Development is greenfield, incremental, evidence-led and subject to explicit owner approval at every deployment gate. Previous repositories are untrusted reference material, not code/configuration to import automatically.
 
@@ -30,10 +30,15 @@ Read the complete [Public Security Review and Production Security Strategy](docs
 
 - [Current audit status, evidence index and unresolved gaps](docs/AUDIT-STATUS-AND-EVIDENCE.md)
 - [P2002 log inventory and missing-evidence register (2026-11-07)](docs/LOG-INVENTORY-AND-GAPS-2026-11-07.md)
+- [Evidence index update 2026-11-27 — what is public, what stays private](docs/EVIDENCE-INDEX-UPDATE-2026-11-27.md)
+- [Inference decode comparison P2002 / P2003 / P2006 (2026-11-27)](docs/INFERENCE-DECODE-COMPARISON-2026-11-27.md)
+- [P2003 bring-up, 256k context and the route-prior A/B (2026-11-27)](logs/P2003/2026-11-27-strata-iq3s-bringup-256k-context-and-route-prior-ab.md)
+- [P2006 clean reinstall, OCuLink FLR and a 131 072-token window on 8 GiB (2026-11-27)](logs/P2006/2026-11-27-clean-reinstall-oculink-flr-and-128k-context.md)
+- [Raw measurement batch 2026-11-27 — sanitized benchmark JSON, harnesses, configuration copies](evidence/2026-11-27/README.md)
 - [Forward-looking audit checkpoint template](templates/AUDIT-CHECKPOINT.md)
 - [Tracking issues: security publishing gate, private evidence ledger and reproducibility](https://github.com/ViktorIXAI/claryel/issues)
 
-The P2002 installation journal contains **operator-reported** findings; Git publication does not itself independently verify execution. Pre-publication scanning enforcement and a protected private evidence ledger are **not yet demonstrated**.
+The P2002 installation journal contains **operator-reported** findings; Git publication does not itself independently verify execution. Pre-publication scanning enforcement and a protected private evidence ledger are **not yet demonstrated**. The 2026-11-27 batch is the first batch that ships **raw sanitized measurement files** (benchmark JSON, harnesses, configuration copies) alongside the narrative logs; scanning for that batch was executed manually and recorded in the private ledger, with the agent review marked `SELF_REVIEW_ONLY`.
 
 ## Project map
 - [Architecture v0.1 — original trust boundaries](docs/ARCHITECTURE.md)
