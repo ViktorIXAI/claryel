@@ -9,7 +9,8 @@
 | `logs/P2003/2026-11-27-strata-iq3s-bringup-256k-context-and-route-prior-ab.md` | narrative log, `TOOL_OBSERVED` + `OWNER_REPORTED` | access bootstrap, driver/nouveau blocker, two launch failures, 8 benchmark runs, 256k verification, engine A/B, corrections ledger |
 | `logs/P2006/2026-11-27-clean-reinstall-oculink-flr-and-128k-context.md` | narrative log, `TOOL_OBSERVED` + `OWNER_REPORTED` | reinstall access, OCuLink FLR finding, transfer, 32k benchmark, 131 072-token window, depth ladder, corrections ledger |
 | `docs/INFERENCE-DECODE-COMPARISON-2026-11-27.md` | analysis | routing / engine-version / context-window / KV-format variables separated |
-| `evidence/2026-11-27/bench/*.json` (10 files) | raw measurement | sanitized: LAN address and response-text samples removed, true median added |
+| `docs/HARDWARE-SYSTEM-SHEETS-2026-11-27.md` | hardware sheet | full platform/GPU/link/power specification of P2003 and P2006, one stamped probe per row, incl. the three hardware corrections issued the same day |
+| `evidence/2026-11-27/bench/*.json` (12 files) | raw measurement | sanitized: LAN address and response-text samples removed, true median added |
 | `evidence/2026-11-27/harness/*.py` (3 files) | reproducible tooling | English re-creations of the executed probes and harness |
 | `evidence/2026-11-27/configs/**` (16 files) | configuration record | systemd units, launch profiles, modprobe/modules-load/sysctl, FLR and warm scripts, placeholdered |
 

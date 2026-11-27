@@ -51,7 +51,7 @@ Identical on all three hosts unless stated otherwise:
 - P2002's row is a different backend (ROCm build) and was measured in an earlier session; it is included as fleet context, not as part of this batch's measured set.
 - P2006 runs `--resident-budget-gib 44` (60 GiB RAM) where P2003 runs 24 GiB (46 GiB RAM); the RAM budget is therefore a confound in the cross-host rows and is not the only difference.
 - P2003 keeps `--mtp` and `--vision`; P2006 has both removed (missing pack, and about 0.9 GiB of the 8 GiB VRAM budget).
-- All rows are single-request, warm-service, non-streaming. Concurrency, cold boot, streaming TTFT and power draw are **not** in this comparison.
+- All rows are single-request, warm-service, non-streaming. Concurrency, cold boot, streaming TTFT and power draw are **not** in this comparison. Idle power for P2003 (14.19 W) and the missing power telemetry on P2006 (`power.draw` = `[N/A]` over the OCuLink path) are recorded in [the system sheets](HARDWARE-SYSTEM-SHEETS-2026-11-27.md), together with a later same-day 32-point spot check of both shipped windows (true median 49.22 tok/s on P2003 at 262 144, 33.11 tok/s on P2006 at 131 072).
 
 ## What this comparison does not claim
 

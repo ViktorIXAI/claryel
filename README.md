@@ -32,6 +32,7 @@ Read the complete [Public Security Review and Production Security Strategy](docs
 - [P2002 log inventory and missing-evidence register (2026-11-07)](docs/LOG-INVENTORY-AND-GAPS-2026-11-07.md)
 - [Evidence index update 2026-11-27 — what is public, what stays private](docs/EVIDENCE-INDEX-UPDATE-2026-11-27.md)
 - [Inference decode comparison P2002 / P2003 / P2006 (2026-11-27)](docs/INFERENCE-DECODE-COMPARISON-2026-11-27.md)
+- [System specification sheets P2003 / P2006 (2026-11-27)](docs/HARDWARE-SYSTEM-SHEETS-2026-11-27.md)
 - [P2003 bring-up, 256k context and the route-prior A/B (2026-11-27)](logs/P2003/2026-11-27-strata-iq3s-bringup-256k-context-and-route-prior-ab.md)
 - [P2006 clean reinstall, OCuLink FLR and a 131 072-token window on 8 GiB (2026-11-27)](logs/P2006/2026-11-27-clean-reinstall-oculink-flr-and-128k-context.md)
 - [Raw measurement batch 2026-11-27 — sanitized benchmark JSON, harnesses, configuration copies](evidence/2026-11-27/README.md)

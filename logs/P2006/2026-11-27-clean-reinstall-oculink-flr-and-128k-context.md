@@ -36,13 +36,13 @@ user=<SERVICE_USER> host=<P2006_HOSTNAME> ip=P2006_LAN_IPV4
 | Field | Observed value |
 | --- | --- |
 | OS | Ubuntu 24.04.4 LTS, kernel `6.8.0-151-generic` |
-| Machine | Minisforum AI X1 (board code `F8BSC`), BIOS AMI `1.06` dated 2025-03-12 |
+| Machine | Minisforum **AI Series** (board code `F8BSC`; SMBIOS vendor Micro Computer (HK) Tech Limited, board vendor Shenzhen Meigao), BIOS AMI International `1.07` dated 2025-04-11 |
 | CPU | AMD Ryzen 7 255, 16 threads |
-| RAM | 60 GiB |
+| RAM | 60 GiB, 2 x 32 GiB DDR5-5600 trained at 5600 MT/s — mixed vendor pair: Samsung `M425R4GA3EB0-CWMOL` + Micron `MTC16C2085S1SC56BD1` |
 | Storage | Seagate `ZP1000GM30063`, 931.5 GiB (`/` 295 GB, `/home` 620 GB) |
 | iGPU | Radeon 780M — reported by the Strata image as `gfx1103`, **not supported by the current Strata ROCm build**, so the iGPU is not an inference device here |
-| Discrete GPU | NVIDIA GA107 [GeForce RTX 3050] **8 192 MiB** at PCI `01:00.0`, subsystem ASUSTeK, attached through **OCuLink**: `LnkSta: 16GT/s, width x4` (Gen4 x4) |
-| OCuLink plumbing | chassis slots `0` and `0-1` report `adapter=0`; root ports `00:03.1` → secondary bus 04 and `00:04.1` → secondary bus 64 |
+| Discrete GPU | NVIDIA **GA107 [GeForce RTX 3050 8GB]** (`10de:2582` rev `a1`) at PCI `01:00.0`, subsystem ASUSTeK `1043:89bd`, VBIOS `94.07.68.40.59`, driver `580.178.04`, **8 192 MiB**; attached through **OCuLink** at **Gen4 x4** (the link parks at Gen1 x4 when idle and reports Gen4 x4 during decode); `power.draw` reads **[N/A]** over this path, so GPU wattage is not observable from software here |
+| OCuLink path | the GPU is the **only** device on the link: `01:00.0` sits under root port **`00:01.1`**, `LnkCap: Speed 16GT/s, Width x4`, with no switch or retimer between port and device. The NVMe is under `00:03.1` → bus `04`, and `00:04.1` → bus `64` is a USB4 tunnel — neither carries the GPU (an earlier row in this log implied otherwise; corrected in section 14). SMBIOS "slots" (`J6B2` x16, `J6B1`/`J6D1`/`J7B1`/`J8B4` x1, all `In Use`) are internal root-port descriptors: **the chassis has no usable PCIe card slot** |
 | NIC | `enp128s0`-class interface named `enp2s0` (MAC redacted), `ethtool` supports `pumbg`, Wake-on set `d` → `g` |
 | Secure Boot | ENABLED |
 
@@ -200,6 +200,8 @@ After the fix: `active` / `enabled`, `MainPID` matches the only process holding 
 | The 4.5 s repeat of the 50k prompt | **Clarified** | Prompt-cache reuse, not prefill speed |
 | Absolute timestamps from P2006 | **Not used** | Host clock disagrees with the control host; durations only |
 | Requested values `--kv-resident 24576`, `--spec 4` | **Superseded by the engine** | Effective values are 4096 and `--spec 6 --draft-conf 0.8`; effective values are what this log reports |
+| "BIOS AMI `1.06` dated 2025-03-12" in the inventory table | **Corrected** | That reading carried no host stamp. A stamped re-read on 2026-11-27 reports AMI International `1.07` dated 2025-04-11 |
+| "root ports `00:03.1` / `00:04.1`" listed as the OCuLink plumbing | **Corrected** | Those ports carry the NVMe and a USB4 tunnel. The GPU hangs off root port `00:01.1` (Gen4 x4, one device on the link, no switch) |
 
 ## 15. Current state at publication
 

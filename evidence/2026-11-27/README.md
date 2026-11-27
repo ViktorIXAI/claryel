@@ -9,7 +9,8 @@ This batch is the first CLARYEL evidence set that ships raw measurement files (n
 ```
 evidence/2026-11-27/
   README.md                        this file
-  bench/*.json                     10 decode benchmark runs (8 decode points each)
+  bench/*.json                     12 decode benchmark runs (10 with 8 decode points each,
+                                   2 same-day spot checks with 32 decode points each)
   harness/strata_bench_en.py       benchmark harness (English re-creation)
   harness/needle_recall_check_en.py  needle + anti-repetition quality gate
   harness/depth_probe_en.py        context-depth ladder probe
@@ -38,6 +39,7 @@ Each `bench/*.json` file describes one harness invocation:
 | `decode_tps_median_true` | recomputed here as the real median of the same 8 points — the number used in the logs and comparison doc |
 | `decode_tps_min` / `decode_tps_max` | min is the first pass after warm-up and is dominated by cache warm state; both are published, neither is hidden |
 | `text_head_omitted` | the archived runs stored a 120-character response sample; those samples were Russian and are removed under the English-only publication policy. Token counts and timings are untouched |
+| `decode_tps_tier_medians` | present only in the two same-day spot-check files (`p2003-i-spotcheck-ctx262144-prior-1.5.json`, `p2006-c-spotcheck-ctx131072-prior-1.5.json`): per-tier medians for the 8-pass variant, whose long tier is `sustained_2000`; those runs carry **32** decode points instead of 8 |
 
 `decode_tps` is `completion_tokens / wall_s` for a non-streaming request, so it includes request overhead and prefill — it is a conservative end-to-end number, not a pure decode-loop rate.
 

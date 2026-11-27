@@ -41,14 +41,21 @@ Collected by the agent over SSH (TOOL_OBSERVED):
 | Field | Observed value |
 | --- | --- |
 | OS | Ubuntu 24.04.4 LTS, kernel `6.8.0-151-generic` |
+| Board / firmware | **ASUS Pro Q870I-C** (mini-ITX, ASUSTeK), AMI BIOS `3020` dated 2026-04-28 |
 | CPU | Intel Core Ultra 7 265, 20 threads (8P + 12E) |
-| RAM | 46 GiB, 2 x 24 GB DDR5-5600, 2 slots populated |
+| RAM | 46 GiB, 2 x 24 GB DDR5-5600 (Micron `CT24G56C46S5.M8C1`, 1.1 V), 2 slots populated |
 | Discrete GPU | NVIDIA GA106 [GeForce RTX 3060] **12 288 MiB**, PCI `02:00.0`, link `x16` at `16 GT/s` (Gen4; the board slot is Gen5-capable, the device negotiated Gen4) |
 | Integrated GPU | Intel Arrow Lake, owns the console/`fb0` |
-| Storage | 1.8 TB NVMe (WD PC SN7100); `/home` ~1.5 TB, 1 % used at inventory time |
+| Storage | **Lexar NM1090 PRO 2 TB** NVMe (controller Longsys `1d97:2508`) in the board's Gen5-capable M.2 slot, trained `32.0 GT/s x4`; GPT: 344 GB `/` (15 GB used) and 1.5 TB `/home` (84 GB used). Drive serial withheld |
+| SMBIOS slots | `PCIEX16(G5)` x16 long (In Use, holds the GPU), `M.2` x4 Socket 3 (In Use, holds the NVMe), `M.2(WIFI)` x1 (In Use) |
+| Idle power / link state | GPU limit 170 W (range 100–187 W), measured idle draw **14.19 W**, 38–39 °C, fan 0 %; the PCIe link parks at **Gen1 x16** when idle and reports **Gen4 x16** under decode |
+| Wireless | `wlp131s0f0` present, DOWN (unused) |
 | Secure Boot | ENABLED |
 | NIC | `enp128s31f6` (MAC redacted); **no `Wake-on` field, so Wake-on-LAN is not available on this NIC** |
 | Container runtimes | docker and podman present; rsync, curl, git, python3 present |
+
+The full platform sheet — slot map, idle versus under-load link states, power telemetry — is
+[HARDWARE-SYSTEM-SHEETS-2026-11-27.md](../../docs/HARDWARE-SYSTEM-SHEETS-2026-11-27.md).
 
 `smartctl` was not installed, so drive health/serial was not read. No serial numbers, MACs or drive UUIDs are published.
 
@@ -238,6 +245,7 @@ From a live read of the host at publication time (TOOL_OBSERVED):
 | Medians quoted in the private working log | **Superseded** | Section 9 states one metric definition and recomputes from the published JSONs |
 | Candidate SSH login names listed verbatim in section 2 | **Withdrawn from the published text** | Removed after publication review: a published shortlist of account-name candidates is an attack aid. The probe outcome (all ten rejected) is unchanged |
 | Root cause of the file-tier 503 | **Unresolved** | Published as an open observation rather than assigned a cause |
+| Storage model in section 3 ("1.8 TB NVMe, WD PC SN7100") | **Withdrawn and corrected** | The string came from a command block that mixed local and remote probes, so it belonged to another machine. A stamped re-read shows a **Lexar NM1090 PRO 2 TB** in a Gen5 M.2 slot at 32 GT/s x4. Rule adopted for every later hardware row: the row is trusted only after its output carries the hostname and machine-id of the box it came from |
 
 ## 19. Explicit non-claims
 
